@@ -1,5 +1,3 @@
-
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -19,7 +17,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   experimental: {
-    useCache: true,
     agentFeedback: true,
   },
   turbopack: {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 const NotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 px-4">
@@ -17,11 +18,9 @@ const NotFound = () => {
           Sorry, the page you are looking for does not exist or has been moved.
         </p>
 
-        <Link   
+        <Link
           href="/"
-          className="inline-block px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg
-                     hover:bg-indigo-700 transition-colors duration-200
-                     focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="inline-block px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
         >
           Go Back Home
         </Link>

@@ -9,8 +9,6 @@ export default async function CurrentDate() {
   });
 
   return (
-    <span className="text-xs text-gray-500 font-medium">
-      {dateStr}
-    </span>
+    <span className="text-xs text-gray-500 font-medium">{dateStr}</span>
   );
 }

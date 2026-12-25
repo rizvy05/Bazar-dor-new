@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bazar-Dor
+
+A Next.js app that shows daily market prices in Bangladesh, with authentication (email/password, Google, GitHub) powered by [Better Auth](https://better-auth.com) and MongoDB.
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy `.env.example` to `.env` and fill in the values:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   | Variable | Description |
+   | --- | --- |
+   | `BETTER_AUTH_URL` | Public URL of the app, e.g. `http://localhost:3000` |
+   | `BETTER_AUTH_SECRET` | Random secret (`npx better-auth secret`) |
+   | `MONGODB_URL` | MongoDB Atlas connection string |
+   | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth credentials |
+   | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth credentials |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run the development server:
 
-## Learn More
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+   Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## OAuth Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Better Auth handles OAuth callbacks at `/api/auth/callback/<provider>`. The callback URL must match the value configured in each provider's console exactly.
 
-## Deploy on Vercel
+### Google
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client ID (Web application):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Authorized JavaScript origins: `http://localhost:3000`
+- Authorized redirect URIs: `http://localhost:3000/api/auth/callback/google`
+
+For production, add the deployed URL too:
+
+- Authorized JavaScript origins: `https://your-domain.com`
+- Authorized redirect URIs: `https://your-domain.com/api/auth/callback/google`
+
+### GitHub
+
+GitHub -> Settings -> Developer settings -> OAuth Apps:
+
+- Homepage URL: `http://localhost:3000`
+- Authorization callback URL: `http://localhost:3000/api/auth/callback/github`
+
+GitHub OAuth Apps only allow one callback URL, so create a separate OAuth App for production with `https://your-domain.com/api/auth/callback/github`.
+
+## Scripts
+
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm run start` - run the production build
+- `npm run lint` - run ESLint

@@ -1,23 +1,11 @@
-
-import { ProductCard, Product } from "./ProductCard";
-
-async function getProducts(): Promise<Product[]> {
-  const res = await fetch(
-    "https://api.abcz.workers.dev/api/bazardor/products",
-    { next: { revalidate: 3600 } }
-  );
-
-  if (!res.ok) return [];
-
-  const data = await res.json().catch(() => null);
-  return Array.isArray(data) ? data : data?.data || [];
-}
+import { getProducts } from "@/lib/api";
+import { ProductCard } from "./ProductCard";
 
 export default async function PriceDownSection() {
   const products = await getProducts();
   const priceDecreased = products
-    .filter((p) => p.change?.dir === "down")
-    .slice(0, 6); 
+    .filter((product) => product.change?.dir === "down")
+    .slice(0, 6);
 
   if (priceDecreased.length === 0) return null;
 
@@ -29,8 +17,8 @@ export default async function PriceDownSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {priceDecreased.map((product, idx) => (
-          <ProductCard key={product.id ?? idx} product={product} />
+        {priceDecreased.map((product, index) => (
+          <ProductCard key={product.id ?? index} product={product} />
         ))}
       </div>
     </section>

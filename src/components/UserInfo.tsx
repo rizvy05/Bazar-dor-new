@@ -1,6 +1,6 @@
 "use client";
-import Image from "next/image";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -10,11 +10,11 @@ const UserInfo = () => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
-  const handleSignout = async () => {
+  const handleSignOut = async () => {
     await authClient.signOut({
       fetchOptions: {
         onSuccess: () => {
-          router.push("/"); // Redirect to home after signing out
+          router.push("/");
           router.refresh();
         },
       },
@@ -26,32 +26,21 @@ const UserInfo = () => {
       {user ? (
         <div className="flex items-center gap-3">
           <Link href="/profile">
-            <div className="avatar">
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center border border-gray-200">
-                {user.image ? (
-        // <Image 
-        //             src={user.image}
-        //             alt={user.name || "User Avatar"}
-        //             referrerPolicy="no-referrer"
-        //             className="w-full h-full object-cover"
-        //           />
-
-
-        <Image 
-  src={user.image}
-  alt={user.name || "User Avatar"}
-  width={40}
-  height={40}
-  referrerPolicy="no-referrer"
-  className="w-full h-full object-cover"
-/>
-
-                ) : (
-                  <span className="text-sm font-bold text-gray-600">
-                    {user.name?.charAt(0) || "U"}
-                  </span>
-                )}
-              </div>
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center border border-gray-200">
+              {user.image ? (
+                <Image
+                  src={user.image}
+                  alt={user.name || "User Avatar"}
+                  width={40}
+                  height={40}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-sm font-bold text-gray-600">
+                  {user.name?.charAt(0) || "U"}
+                </span>
+              )}
             </div>
           </Link>
 
@@ -61,7 +50,7 @@ const UserInfo = () => {
           </div>
 
           <button
-            onClick={handleSignout}
+            onClick={handleSignOut}
             className="bg-[#ec0101] hover:bg-[#c50101] text-white px-4 py-2 rounded-xl font-semibold text-xs shadow-sm transition-all active:scale-95 cursor-pointer"
           >
             Sign out
