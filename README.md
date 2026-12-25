@@ -1,61 +1,22 @@
-# Bazar-Dor
+ # বাজার দর | BazarDor
 
-A Next.js app that shows daily market prices in Bangladesh, with authentication (email/password, Google, GitHub) powered by [Better Auth](https://better-auth.com) and MongoDB.
+BazarDor is an online shopping platform where users can browse products, check prices, and manage their accounts.
 
-## Getting Started
+##Technologies Used
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
+- DaisyUI
+- Better Auth
+- MongoDB
 
-1. Install dependencies:
+## Key Features
+1. User registration and login with Google and GitHub.
+2. Browse available products.
+3. View product details.
+4. Manage and update user profiles.
+5. Responsive design for mobile and desktop.
 
-   ```bash
-   npm install
-   ```
-
-2. Copy `.env.example` to `.env` and fill in the values:
-
-   | Variable | Description |
-   | --- | --- |
-   | `BETTER_AUTH_URL` | Public URL of the app, e.g. `http://localhost:3000` |
-   | `BETTER_AUTH_SECRET` | Random secret (`npx better-auth secret`) |
-   | `MONGODB_URL` | MongoDB Atlas connection string |
-   | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth credentials |
-   | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth credentials |
-
-3. Run the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000).
-
-## OAuth Setup
-
-Better Auth handles OAuth callbacks at `/api/auth/callback/<provider>`. The callback URL must match the value configured in each provider's console exactly.
-
-### Google
-
-Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client ID (Web application):
-
-- Authorized JavaScript origins: `http://localhost:3000`
-- Authorized redirect URIs: `http://localhost:3000/api/auth/callback/google`
-
-For production, add the deployed URL too:
-
-- Authorized JavaScript origins: `https://your-domain.com`
-- Authorized redirect URIs: `https://your-domain.com/api/auth/callback/google`
-
-### GitHub
-
-GitHub -> Settings -> Developer settings -> OAuth Apps:
-
-- Homepage URL: `http://localhost:3000`
-- Authorization callback URL: `http://localhost:3000/api/auth/callback/github`
-
-GitHub OAuth Apps only allow one callback URL, so create a separate OAuth App for production with `https://your-domain.com/api/auth/callback/github`.
-
-## Scripts
-
-- `npm run dev` - start the development server
-- `npm run build` - create a production build
-- `npm run start` - run the production build
-- `npm run lint` - run ESLint
+## Live Demo
+[Visit BazarDor](https://bazar-dor-project-kappa.vercel.app)
